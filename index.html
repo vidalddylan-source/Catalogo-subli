@@ -1,392 +1,574 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Catálogo - Sublimaciones V&D</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sublimaciones V&D — Tazas, invitaciones y detalles personalizados</title>
+<meta name="description" content="Catálogo de sublimados personalizados: tazas, invitaciones, adornos y papel picado. Cotiza por WhatsApp en minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            margin: 0;
-            background-color: #f8f9fa;
-            color: #333;
-        }
+<style>
+  :root{
+    --ink:#161310;
+    --charcoal:#231f1b;
+    --paper:#f8f3ea;
+    --paper-alt:#efe6d3;
+    --gold:#c39a3e;
+    --gold-dark:#9c7a2c;
+    --green:#2f7a4d;
+    --text:#2b2620;
+    --muted:#726a5b;
+    --line:#e4dac4;
+    --radius-lg:18px;
+    --radius-md:12px;
+    --shadow-soft:0 10px 28px rgba(22,19,16,0.09);
+    --shadow-lift:0 16px 34px rgba(22,19,16,0.16);
+    --maxw:1180px;
+  }
 
-        header {
-            background: linear-gradient(135deg, #000000, #1c1c1c);
-            color: #f5f5f5;
-            text-align: center;
-            padding: 40px 20px;
-            border-bottom: 4px solid #d4af37;
-        }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
 
-        header h1 { margin: 0; letter-spacing: 2px; font-size: 2rem; }
-        header p { font-style: italic; color: #d4af37; margin-top: 10px; font-size: 0.9rem; }
+  body{
+    margin:0;
+    font-family:'Work Sans', Arial, sans-serif;
+    background:var(--paper);
+    color:var(--text);
+    line-height:1.5;
+  }
 
-        .catalogo {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            padding: 15px;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    color:var(--ink);
+    margin:0;
+  }
 
-        @media (min-width: 768px) {
-            .catalogo {
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-                gap: 30px;
-                padding: 40px 20px;
-            }
-            header h1 { font-size: 2.5rem; }
-            header p { font-size: 1.1rem; }
-        }
+  a{color:inherit;}
 
-        .producto {
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-        }
+  :focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
 
-        .contenedor-img {
-            height: 160px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            background-color: #fdfdfd;
-        }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
 
-        @media (min-width: 768px) {
-            .contenedor-img { height: 300px; }
-            .producto { padding: 20px; }
-        }
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(22,19,16,0.94);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+    color:var(--paper);
+  }
+  .nav .marca{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.5px;
+  }
+  .nav .marca span{color:var(--gold);}
+  .nav ul{
+    list-style:none;
+    display:flex;
+    gap:18px;
+    margin:0;
+    padding:0;
+  }
+  .nav a{
+    text-decoration:none;
+    font-size:0.9rem;
+    color:var(--paper);
+    padding:6px 4px;
+    border-bottom:2px solid transparent;
+  }
+  .nav a:hover{border-bottom-color:var(--gold);}
 
-        .producto img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: opacity 0.5s ease-in-out;
-        }
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    background:linear-gradient(160deg, var(--ink), var(--charcoal));
+    color:var(--paper);
+    text-align:center;
+    padding:56px 20px 70px;
+    position:relative;
+  }
+  header.hero h1{
+    color:var(--paper);
+    font-size:2.4rem;
+    font-weight:700;
+    letter-spacing:1px;
+  }
+  header.hero p{
+    color:var(--gold);
+    font-style:italic;
+    margin-top:12px;
+    font-size:1.05rem;
+  }
+  .picado-borde{
+    display:block;
+    width:100%;
+    height:26px;
+    margin-top:-1px;
+  }
 
-        .producto h3 { font-size: 1rem; margin: 10px 0 5px 0; }
-        .precio { font-weight: bold; color: #27ae60; font-size: 1.1rem; margin-bottom: 10px; }
+  /* ---------- Section shells ---------- */
+  main section{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:56px 20px;
+  }
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 32px;
+  }
+  .section-head h2{font-size:1.7rem;}
+  .section-head p{color:var(--muted); margin-top:8px;}
 
-        details {
-            margin-top: auto;
-            text-align: left;
-            background: #f1f1f1;
-            border-radius: 6px;
-        }
+  /* ---------- Catálogo ---------- */
+  .catalogo{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:14px;
+  }
+  @media (min-width:640px){
+    .catalogo{
+      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+      gap:26px;
+    }
+  }
 
-        summary {
-            padding: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.85rem;
-            list-style: none;
-            text-align: center;
-            transition: 0.3s;
-        }
+  .producto{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:var(--shadow-soft);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .producto:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow-lift);
+  }
 
-        summary:hover { background: #d4af37; color: #000; }
+  .contenedor-img{
+    height:160px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:var(--radius-md);
+    margin-bottom:12px;
+    background:var(--paper-alt);
+  }
+  @media (min-width:640px){ .contenedor-img{height:250px;} }
 
-        .info-contenido {
-            padding: 10px;
-            font-size: 0.8rem;
-            line-height: 1.4;
-            color: #444;
-            border-top: 1px solid #ddd;
-        }
+  .producto img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    transition:opacity 0.5s ease-in-out;
+  }
 
-        .seccion-pro { 
-            padding: 40px 15px; 
-            max-width: 900px; 
-            margin: 0 auto; 
-        }
+  .producto h3{font-size:1rem; margin-bottom:4px;}
+  .precio{
+    font-weight:700;
+    color:var(--green);
+    font-size:1.05rem;
+    margin:0 0 12px;
+  }
 
-        .contenedor-tabla {
-            width: 100%;
-            overflow-x: auto;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+  .producto details{
+    margin-top:auto;
+    border-top:1px solid var(--line);
+    padding-top:8px;
+  }
+  .producto summary{
+    cursor:pointer;
+    font-weight:600;
+    font-size:0.85rem;
+    color:var(--gold-dark);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .producto summary::-webkit-details-marker{display:none;}
+  .producto summary::after{
+    content:"+";
+    font-size:1.1rem;
+    transition:transform 0.2s ease;
+  }
+  .producto details[open] summary::after{transform:rotate(45deg);}
+  .producto .info-contenido{
+    padding:10px 2px 2px;
+    font-size:0.85rem;
+    color:var(--muted);
+    line-height:1.5;
+  }
 
-        .tabla-mayoreo { 
-            width: 100%; 
-            border-collapse: collapse; 
-            background: white; 
-            min-width: 450px;
-        }
+  /* ---------- Mayoreo ---------- */
+  .tabla-nota{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.85rem;
+    margin-bottom:16px;
+  }
+  .contenedor-tabla{
+    overflow-x:auto;
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-soft);
+    border:1px solid var(--line);
+  }
+  table.tabla-mayoreo{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    min-width:460px;
+  }
+  .tabla-mayoreo thead th{
+    background:var(--ink);
+    color:var(--gold);
+    padding:14px;
+    font-size:0.9rem;
+    font-weight:600;
+    text-align:left;
+  }
+  .tabla-mayoreo thead th:not(:first-child),
+  .tabla-mayoreo td:not(:first-child){text-align:center;}
+  .tabla-mayoreo td{
+    padding:13px 14px;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .tabla-mayoreo tbody tr:nth-child(even){background:var(--paper-alt);}
+  .tabla-mayoreo tbody tr:last-child td{border-bottom:none;}
 
-        .tabla-mayoreo th { background: #111; color: #d4af37; padding: 12px; font-size: 0.9rem; }
-        .tabla-mayoreo td { padding: 12px; text-align: center; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  /* ---------- Cotización ---------- */
+  .cotizar-wrap{background:var(--paper-alt);}
+  .formulario-contacto{
+    background:#fff;
+    padding:28px;
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-soft);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .campo{display:flex; flex-direction:column; gap:6px;}
+  .campo label{font-size:0.85rem; font-weight:600; color:var(--ink);}
+  .campo input, .campo select, .campo textarea{
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    font-size:0.95rem;
+    font-family:inherit;
+    background:var(--paper);
+  }
+  .campo input:focus, .campo select:focus, .campo textarea:focus{
+    border-color:var(--gold);
+  }
 
-        .formulario-contacto { 
-            background: white; 
-            padding: 25px; 
-            border-radius: 15px; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-            display: flex; 
-            flex-direction: column; 
-            gap: 12px; 
-        }
-        
-        .formulario-contacto input, .formulario-contacto select, .formulario-contacto textarea { 
-            padding: 12px; 
-            border: 1px solid #ccc; 
-            border-radius: 8px; 
-            font-size: 15px;
-            width: 100%;
-            box-sizing: border-box;
-        }
+  .boton-enviar{
+    background:var(--ink);
+    color:var(--gold);
+    padding:15px;
+    border:none;
+    border-radius:var(--radius-md);
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    transition:background 0.25s ease, color 0.25s ease;
+  }
+  .boton-enviar:hover{background:var(--gold); color:var(--ink);}
 
-        .boton-enviar {
-            background: #111;
-            color: #d4af37;
-            padding: 15px;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            font-size: 1rem;
-        }
-        .boton-enviar:hover { background: #d4af37; color: #000; }
+  .form-aviso{
+    font-size:0.85rem;
+    min-height:1.2em;
+    color:#b3401f;
+  }
 
-        .whatsapp-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 20px;
-            right: 20px;
-            border-radius: 50%;
-            box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
-            z-index: 1000;
-            overflow: hidden;
-            background: white;
-        }
-        .whatsapp-float img { width: 100%; height: 100%; object-fit: cover; }
-    </style>
+  /* ---------- WhatsApp flotante ---------- */
+  .whatsapp-float{
+    position:fixed;
+    width:58px;
+    height:58px;
+    bottom:22px;
+    right:22px;
+    border-radius:50%;
+    box-shadow:0 6px 18px rgba(0,0,0,0.28);
+    z-index:1000;
+    overflow:hidden;
+    background:#fff;
+    animation:aparecer 0.6s ease-out;
+  }
+  .whatsapp-float img{width:100%; height:100%; object-fit:cover;}
+  @keyframes aparecer{
+    from{opacity:0; transform:scale(0.6);}
+    to{opacity:1; transform:scale(1);}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--paper-alt);
+    text-align:center;
+    padding:30px 20px;
+    font-size:0.85rem;
+  }
+  footer a{color:var(--gold); text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+</style>
 </head>
 <body>
 
-<header>
-    <h1>SUBLIMACIONES V&D</h1>
-    <p>Imagina, Crea, Imprime</p>
+<nav class="nav">
+  <div class="marca">SUBLIMACIONES <span>V&D</span></div>
+  <ul>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#mayoreo">Mayoreo</a></li>
+    <li><a href="#cotizar">Cotizar</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Sublimaciones V&amp;D</h1>
+  <p>Imagina, Crea, Imprime</p>
+  <svg class="picado-borde" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,0 Q5,10 10,0 T20,0 T30,0 T40,0 T50,0 T60,0 T70,0 T80,0 T90,0 T100,0 T110,0 T120,0 T130,0 T140,0 T150,0 T160,0 T170,0 T180,0 T190,0 T200,0 V10 H0 Z" fill="#f8f3ea"/>
+  </svg>
 </header>
 
-<section class="catalogo">
-    <div class="producto">
-        <div class="contenedor-img"><img id="img-taza-blanca" src="Tazab.jpeg"></div>
+<main>
+  <section id="catalogo">
+    <div class="section-head">
+      <h2>Nuestro catálogo</h2>
+      <p>Piezas personalizadas para regalar, celebrar o vender. Toca "Detalles" para ver materiales y acabados.</p>
+    </div>
+
+    <div class="catalogo">
+      <article class="producto">
+        <div class="contenedor-img"><img id="img-taza-blanca" src="Tazab.jpeg" alt="Taza blanca de sublimación" loading="lazy"></div>
         <h3>Taza Blanca</h3>
         <p class="precio">$55 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * 11 oz (325ml).<br>
-                * Cerámica premium.<br>
-                * Resistente a Microondas/Lavavajillas.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            11 oz (325 ml). Cerámica premium. Resistente a microondas y lavavajillas.
+          </div>
         </details>
-    </div>
+      </article>
 
-    <div class="producto">
-        <div class="contenedor-img"><img id="img-taza-color" src="Azul.png"></div>
+      <article class="producto">
+        <div class="contenedor-img"><img id="img-taza-color" src="Azul.png" alt="Taza con interior de color" loading="lazy"></div>
         <h3>Taza Color</h3>
         <p class="precio">$65 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * Interior de color (Rojo, Azul, Naranja, entre otros).<br>
-                * Cerámica premium.<br>
-                * Acabado brillante.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            Interior de color (rojo, azul, naranja, entre otros). Cerámica premium. Acabado brillante.
+          </div>
         </details>
-    </div>
+      </article>
 
-    <div class="producto">
-        <div class="contenedor-img"><img src="Magica.png"></div>
+      <article class="producto">
+        <div class="contenedor-img"><img src="Magica.png" alt="Taza mágica que revela diseño con calor" loading="lazy"></div>
         <h3>Taza Mágica</h3>
         <p class="precio">$130 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * Revela diseño con calor.<br>
-                * Negro mate elegante.<br>
-                * Ideal para regalo sorpresa.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            Revela el diseño con calor. Negro mate elegante. Ideal para regalo sorpresa.
+          </div>
         </details>
-    </div>
+      </article>
 
-    <div class="producto">
-        <div class="contenedor-img"><img id="img-inv" src="Invitacion.png"></div>
+      <article class="producto">
+        <div class="contenedor-img"><img id="img-inv" src="Invitacion.png" alt="Invitación personalizada" loading="lazy"></div>
         <h3>Invitaciones</h3>
         <p class="precio">$35 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * Cartulina/Opalina.<br>
-                * Corte de precisión.<br>
-                * Diseñadas al gusto.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            Cartulina u opalina. Corte de precisión. Diseñadas al gusto.
+          </div>
         </details>
-    </div>
+      </article>
 
-    <div class="producto">
-        <div class="contenedor-img"><img id="img-adornos" src="Harrypot.png"></div>
+      <article class="producto">
+        <div class="contenedor-img"><img id="img-adornos" src="Harrypot.png" alt="Adorno navideño personalizado" loading="lazy"></div>
         <h3>Adornos</h3>
         <p class="precio">$15 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * Papel Holográfico.<br>
-                * Brillo premium.<br>
-                * Efecto tornasol con luz.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            Papel holográfico. Brillo premium. Efecto tornasol con luz.
+          </div>
         </details>
-    </div>
+      </article>
 
-    <div class="producto">
-        <div class="contenedor-img"><img src="Lonchera.png"></div>
+      <article class="producto">
+        <div class="contenedor-img"><img src="Lonchera.png" alt="Dulcero tipo lonchera personalizado" loading="lazy"></div>
         <h3>Dulceros</h3>
         <p class="precio">$15 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * Diseño tipo lonchera.<br>
-                * 100% Personalizado.<br>
-                * Estructura firme.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            Diseño tipo lonchera. 100% personalizado. Estructura firme.
+          </div>
         </details>
-    </div>
+      </article>
 
-    <div class="producto">
-        <div class="contenedor-img"><img id="img-papel" src="Papel.png"></div>
+      <article class="producto">
+        <div class="contenedor-img"><img id="img-papel" src="Papel.png" alt="Papel picado personalizado" loading="lazy"></div>
         <h3>Papel Picado</h3>
         <p class="precio">$10 MXN</p>
         <details>
-            <summary>Detalles</summary>
-            <div class="info-contenido">
-                * Cartulina/Opalina.<br>
-                * Corte alta definición.<br>
-                * Más resistentes.
-            </div>
+          <summary>Detalles</summary>
+          <div class="info-contenido">
+            Cartulina u opalina. Corte de alta definición. Más resistente.
+          </div>
         </details>
+      </article>
     </div>
-</section>
+  </section>
 
-<div class="seccion-pro">
-    <h2 style="text-align:center;">Precios de Mayoreo</h2>
+  <section id="mayoreo">
+    <div class="section-head">
+      <h2>Precios de mayoreo</h2>
+    </div>
+    <p class="tabla-nota">Precios en pesos mexicanos (MXN). Aplica en pedidos del mismo producto.</p>
     <div class="contenedor-tabla">
-        <table class="tabla-mayoreo">
-            <thead>
-                <tr><th>Producto</th><th>1 - 10 pzas</th><th>10+ pzas</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>Taza Blanca</td><td>$55</td><td>$48</td></tr>
-                <tr><td>Taza Color</td><td>$65</td><td>$58</td></tr>
-                <tr><td>Taza Mágica</td><td>$130</td><td>$120</td></tr>
-                <tr><td>Invitaciones</td><td>$35</td><td>$30</td></tr>
-                <tr><td>Adornos / Dulceros</td><td>$15</td><td>$10</td></tr>
-                <tr><td>Papel Picado</td><td>$10</td><td>$8</td></tr>
-            </tbody>
-        </table>
+      <table class="tabla-mayoreo">
+        <thead>
+          <tr><th>Producto</th><th>1 – 10 pzas</th><th>10+ pzas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Taza Blanca</td><td>$55</td><td>$48</td></tr>
+          <tr><td>Taza Color</td><td>$65</td><td>$58</td></tr>
+          <tr><td>Taza Mágica</td><td>$130</td><td>$120</td></tr>
+          <tr><td>Invitaciones</td><td>$35</td><td>$30</td></tr>
+          <tr><td>Adornos / Dulceros</td><td>$15</td><td>$10</td></tr>
+          <tr><td>Papel Picado</td><td>$10</td><td>$8</td></tr>
+        </tbody>
+      </table>
     </div>
-</div>
+  </section>
 
-<div style="background: #f1f1f1; padding: 40px 15px;">
-    <div style="max-width: 500px; margin: 0 auto;">
-        <h2 style="text-align:center;">Solicita Cotización</h2>
-        <div class="formulario-contacto">
-            <input type="text" id="cot-nombre" placeholder="Tu Nombre" required>
-            <select id="cot-producto">
-                <option value="">Selecciona Producto</option>
-                <option value="Taza Blanca">Taza Blanca</option>
-                <option value="Taza Color">Taza Interior Color</option>
-                <option value="Taza Mágica">Taza Mágica</option>
-                <option value="Invitaciones">Invitaciones</option>
-                <option value="Adornos/Dulceros">Adornos o Dulceros</option>
-                <option value="Papel Picado">Papel Picado</option>
-                <option value="Paquete Completo">Paquete Especial</option>
-            </select>
-            <input type="number" id="cot-cantidad" placeholder="Cantidad">
-            <textarea id="cot-mensaje" placeholder="Detalles del diseño..." rows="3"></textarea>
-            <button type="button" onclick="enviarCotizacion()" class="boton-enviar">ENVIAR A WHATSAPP</button>
-        </div>
+  <section id="cotizar" class="cotizar-wrap">
+    <div class="section-head">
+      <h2>Solicita tu cotización</h2>
+      <p>Completa el formulario y se abrirá WhatsApp con tu pedido listo para enviar.</p>
     </div>
-</div>
 
-<a href="https://wa.me/5560727650" class="whatsapp-float" target="_blank">
-    <img src="WhatsApp.jpeg" alt="WhatsApp">
+    <form class="formulario-contacto" onsubmit="return false;">
+      <div class="campo">
+        <label for="cot-nombre">Tu nombre</label>
+        <input type="text" id="cot-nombre" name="nombre" required>
+      </div>
+
+      <div class="campo">
+        <label for="cot-producto">Producto</label>
+        <select id="cot-producto" name="producto" required>
+          <option value="">Selecciona un producto</option>
+          <option value="Taza Blanca">Taza Blanca</option>
+          <option value="Taza Color">Taza Interior Color</option>
+          <option value="Taza Mágica">Taza Mágica</option>
+          <option value="Invitaciones">Invitaciones</option>
+          <option value="Adornos/Dulceros">Adornos o Dulceros</option>
+          <option value="Papel Picado">Papel Picado</option>
+          <option value="Paquete Completo">Paquete Especial</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="cot-cantidad">Cantidad</label>
+        <input type="number" id="cot-cantidad" name="cantidad" min="1">
+      </div>
+
+      <div class="campo">
+        <label for="cot-mensaje">Detalles del diseño</label>
+        <textarea id="cot-mensaje" name="mensaje" rows="3"></textarea>
+      </div>
+
+      <p class="form-aviso" id="form-aviso" role="alert"></p>
+
+      <button type="button" onclick="enviarCotizacion()" class="boton-enviar">Enviar cotización por WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<a href="https://wa.me/5560727650" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <img src="WhatsApp.jpeg" alt="">
 </a>
 
+<footer>
+  <p>Sublimaciones V&amp;D — Piezas personalizadas hechas a mano.</p>
+  <p><a href="https://wa.me/5560727650" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+</footer>
+
 <script>
-    function enviarCotizacion() {
-        const nombre = document.getElementById('cot-nombre').value;
-        const producto = document.getElementById('cot-producto').value;
-        const cantidad = document.getElementById('cot-cantidad').value;
-        const mensaje = document.getElementById('cot-mensaje').value;
-        
-        if(!nombre || !producto) {
-            alert("Por favor completa nombre y producto.");
-            return;
-        }
+  function enviarCotizacion() {
+    const nombre = document.getElementById('cot-nombre').value.trim();
+    const producto = document.getElementById('cot-producto').value;
+    const cantidad = document.getElementById('cot-cantidad').value;
+    const mensaje = document.getElementById('cot-mensaje').value.trim();
+    const aviso = document.getElementById('form-aviso');
 
-        const texto = `Hola Sublimaciones V&D! 👋\n\n` +
-                      `*Cotización Solicitada*\n` +
-                      `Nombre: ${nombre}\n` +
-                      `Producto: ${producto}\n` +
-                      `Cantidad: ${cantidad} pzas\n` +
-                      `Detalles: ${mensaje}`;
-
-        window.open(`https://wa.me/5560727650?text=${encodeURIComponent(texto)}`, '_blank');
+    if (!nombre || !producto) {
+      aviso.textContent = "Por favor completa tu nombre y elige un producto.";
+      return;
     }
+    aviso.textContent = "";
 
-    function carrusel(id, fotos) {
-        let idx = 0;
-        const elem = document.getElementById(id);
-        if(elem) {
-            setInterval(() => {
-                idx = (idx + 1) % fotos.length;
-                elem.style.opacity = 0; 
-                setTimeout(() => {
-                    elem.src = fotos[idx];
-                    elem.style.opacity = 1;
-                }, 500);
-            }, 3500); 
-        }
-    }
+    const texto = `Hola Sublimaciones V&D! 👋\n\n` +
+                  `*Cotización solicitada*\n` +
+                  `Nombre: ${nombre}\n` +
+                  `Producto: ${producto}\n` +
+                  `Cantidad: ${cantidad || "no especificada"} pzas\n` +
+                  `Detalles: ${mensaje || "sin detalles adicionales"}`;
 
-    window.onload = function() {
-        // Taza Blanca (4 fotos)
-        carrusel("img-taza-blanca", ["Tazab.jpeg", "Tazab2.jpeg", "Tazab3.jpeg", "Tazab4.jpeg"]);
-        
-        // Taza Color (5 fotos) - AQUÍ SE AGREGARON TUS NUEVAS IMÁGENES
-        carrusel("img-taza-color", ["Azul.png", "Tazaint.jpeg", "reyes3.jpeg", "reyes2.jpeg", "reyes1.jpeg"]);
-        
-        // Invitaciones (2 fotos)
-        carrusel("img-inv", ["Invitacion.png", "Invita.jpeg"]);
-        
-        // Adornos (3 fotos)
-        carrusel("img-adornos", ["Harrypot.png", "Santaclos.jpeg", "Soldado.jpeg"]);
-        
-        // Papel Picado (3 fotos)
-        carrusel("img-papel", ["Papel.png", "Papelp.jpeg", "Papelp2.jpeg"]);
-    };
+    window.open(`https://wa.me/5560727650?text=${encodeURIComponent(texto)}`, '_blank');
+  }
+
+  function carrusel(id, fotos) {
+    let idx = 0;
+    const elem = document.getElementById(id);
+    if (!elem) return;
+    setInterval(() => {
+      idx = (idx + 1) % fotos.length;
+      elem.style.opacity = 0;
+      setTimeout(() => {
+        elem.src = fotos[idx];
+        elem.style.opacity = 1;
+      }, 500);
+    }, 3500);
+  }
+
+  window.onload = function () {
+    carrusel("img-taza-blanca", ["Tazab.jpeg", "Tazab2.jpeg", "Tazab3.jpeg", "Tazab4.jpeg"]);
+    carrusel("img-taza-color", ["Azul.png", "Tazaint.jpeg", "reyes3.jpeg", "reyes2.jpeg", "reyes1.jpeg"]);
+    carrusel("img-inv", ["Invitacion.png", "Invita.jpeg"]);
+    carrusel("img-adornos", ["Harrypot.png", "Santaclos.jpeg", "Soldado.jpeg"]);
+    carrusel("img-papel", ["Papel.png", "Papelp.jpeg", "Papelp2.jpeg"]);
+  };
 </script>
 
 </body>
 </html>
-
 
 
 
